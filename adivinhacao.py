@@ -1,0 +1,30 @@
+import random
+
+print("Bem-vindo ao jogo de Adivinhação!")
+
+jogarnova = "S"
+
+while jogarnova == "S":
+
+    numero_secreto = random.randint(1, 500)
+    tentativas = 0
+    max_tentativas = 5
+
+    while tentativas < max_tentativas:
+        palpite = int(input("Digite um número entre 1 e 500: "))
+        tentativas += 1
+
+        if palpite == numero_secreto:
+            print("Parabéns! Você acertou!")
+            break
+        elif palpite < numero_secreto:
+            print("O número secreto é maior.")
+        else:
+            print("O número secreto é menor.")
+
+    if tentativas == max_tentativas and palpite != numero_secreto:
+        print(f"Você esgotou suas tentativas. O número secreto era {numero_secreto}.")
+
+    jogarnova = input("Você gostaria de jogar novamente? (S/N): ").upper()
+
+print("Obrigado por jogar!")
